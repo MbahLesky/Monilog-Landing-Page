@@ -1,41 +1,37 @@
 import LegalPage from '../../components/LegalPage';
 
 export const metadata = {
-  title: 'Terms of Use | MoniLog',
+  title: 'Terms of Use | Moniilog',
   description:
-    'The terms that apply when you use the MoniLog Android app, web app, WhatsApp bot, and website during the closed beta.'
+    'The terms that apply when you use the Moniilog Android app, web app, WhatsApp bot, and website.'
 };
 
 export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Use"
-      updated="21 August 2026"
-      summary="These terms apply when you use MoniLog — the Android app, the web app, the WhatsApp bot, and this website. By using any of them, you agree to what follows."
+      updated="25 December 2026"
+      summary="These terms apply when you use Moniilog — the Android app, the web app, the WhatsApp bot, and this website. By using any of them, you agree to what follows."
     >
       <h2 id="service">1. The service</h2>
       <p>
-        MoniLog is an offline-first personal and small-business finance tracker. You record your own
-        income, expenses, accounts, and transfers, and MoniLog organises them into balances,
-        categories, and reports. MoniLog does not connect to your bank or mobile money provider and
+        Moniilog is an offline-first personal and small-business finance tracker. You record your own
+        income, expenses, accounts, and transfers, and Moniilog organises them into balances,
+        categories, and reports. Moniilog does not connect to your bank or mobile money provider and
         never moves money — every figure in the app is one you entered.
-      </p>
-      <p>
-        MoniLog is currently in <strong>closed beta</strong>. Beta testers are additionally covered by
-        the MoniLog Beta Tester Agreement shown when you join.
       </p>
 
       <h2 id="account">2. Your account</h2>
       <ul>
-        <li>You may use MoniLog without an account. Creating one enables sync, the web app, and the WhatsApp bot.</li>
+        <li>You may use Moniilog without an account. Creating one enables sync, the web app, and the WhatsApp bot.</li>
         <li>Give accurate details when you sign up, and keep your sign-in credentials to yourself.</li>
         <li>You are responsible for activity under your account, including messages sent to the WhatsApp bot from a number linked to it.</li>
-        <li>You must be at least 16 years old to use MoniLog.</li>
+        <li>You must be at least 16 years old to use Moniilog.</li>
       </ul>
 
       <h2 id="whatsapp">3. The WhatsApp bot</h2>
       <ul>
-        <li>Using the bot is optional, and it only works with a phone number linked to your MoniLog account.</li>
+        <li>Using the bot is optional, and it only works with a phone number linked to your Moniilog account.</li>
         <li>Only link a number you control. Do not link someone else&rsquo;s number.</li>
         <li>Messages you send create real entries in your ledger. Check what was logged — the bot confirms every entry, and <em>undo</em> reverses the last one.</li>
         <li>The bot replies to your messages only. It never sends marketing.</li>
@@ -45,7 +41,7 @@ export default function TermsPage() {
       <h2 id="acceptable-use">4. Acceptable use</h2>
       <p>You agree not to:</p>
       <ul>
-        <li>use MoniLog for anything illegal, including recording or facilitating fraudulent activity;</li>
+        <li>use Moniilog for anything illegal, including recording or facilitating fraudulent activity;</li>
         <li>attempt to access another person&rsquo;s account or data;</li>
         <li>probe, overload, or disrupt our services, or send automated traffic to the bot;</li>
         <li>copy, resell, or reverse-engineer the app except where the law allows it.</li>
@@ -61,43 +57,43 @@ export default function TermsPage() {
 
       <h2 id="no-advice">6. Not financial advice</h2>
       <p>
-        MoniLog is a record-keeping tool. Its summaries, analytics, and insights are informational
+        Moniilog is a record-keeping tool. Its summaries, analytics, and insights are informational
         only and are not financial, tax, accounting, or legal advice. Decisions you make based on
         them are your own.
       </p>
 
-      <h2 id="beta">7. Beta software, availability, and changes</h2>
+      <h2 id="availability">7. Availability and changes</h2>
       <ul>
-        <li>Beta features can change, break, or be removed without notice.</li>
+        <li>Features can change, break, or be removed without notice.</li>
         <li>We do not guarantee uptime, uninterrupted sync, or that data will never be lost. Export regularly.</li>
-        <li>We may modify or discontinue any part of MoniLog, including the WhatsApp bot.</li>
+        <li>We may modify or discontinue any part of Moniilog, including the WhatsApp bot.</li>
         <li>We may suspend or close accounts that breach these terms.</li>
       </ul>
 
       <h2 id="ip">8. Ownership</h2>
       <p>
-        MoniLog, its name, logo, design, and software are ours. These terms give you a personal,
+        Moniilog, its name, logo, design, and software are ours. These terms give you a personal,
         non-exclusive, revocable licence to use the service — nothing more is transferred.
       </p>
 
       <h2 id="liability">9. Disclaimer and liability</h2>
       <p>
-        MoniLog is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of
+        Moniilog is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of
         any kind to the extent the law permits. We are not liable for lost profits, lost data, or
-        indirect or consequential losses arising from your use of MoniLog. Nothing here limits
+        indirect or consequential losses arising from your use of Moniilog. Nothing here limits
         liability that cannot lawfully be limited.
       </p>
 
       <h2 id="termination">10. Ending your use</h2>
       <p>
-        You may stop using MoniLog at any time by uninstalling the app and requesting deletion of your
+        You may stop using Moniilog at any time by uninstalling the app and requesting deletion of your
         data. Sections on ownership, disclaimers, and liability survive.
       </p>
 
       <h2 id="changes">11. Changes to these terms</h2>
       <p>
         We will update this page when the terms change and revise the &ldquo;last updated&rdquo; date.
-        Significant changes will be announced to beta testers. Continued use means you accept the
+        Significant changes will be announced on this website. Continued use means you accept the
         revised terms.
       </p>
 

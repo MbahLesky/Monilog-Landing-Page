@@ -1,29 +1,29 @@
 import LegalPage from '../../components/LegalPage';
 
 export const metadata = {
-  title: 'Privacy Policy | MoniLog',
+  title: 'Privacy Policy | Moniilog',
   description:
-    'How MoniLog collects, uses, stores, and deletes your information across the Android app, the web app, and the WhatsApp bot.'
+    'How Moniilog collects, uses, stores, and deletes your information across the Android app, the web app, and the WhatsApp bot.'
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="21 August 2026"
-      summary="MoniLog is a personal finance tracker. This policy explains what information we collect, why we collect it, where it is stored, and how you can get it back or delete it — across the Android app, the web app, and the MoniLog WhatsApp bot."
+      updated="25 December 2026"
+      summary="Moniilog is a personal finance tracker. This policy explains what information we collect, why we collect it, where it is stored, and how you can get it back or delete it — across the Android app, the web app, and the Moniilog WhatsApp bot."
     >
       <h2 id="who-we-are">1. Who we are</h2>
       <p>
-        MoniLog (&ldquo;MoniLog&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an
-        offline-first personal and small-business finance tracker, currently in closed beta.
-        This policy covers every MoniLog surface:
+        Moniilog (&ldquo;Moniilog&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an
+        offline-first personal and small-business finance tracker.
+        This policy covers every Moniilog surface:
       </p>
       <ul>
-        <li>the MoniLog <strong>Android app</strong>;</li>
-        <li>the MoniLog <strong>web app</strong>;</li>
-        <li>the MoniLog <strong>WhatsApp bot</strong>, which lets you log and query transactions by chat;</li>
-        <li>this <strong>website</strong>, including the beta signup and waitlist.</li>
+        <li>the Moniilog <strong>Android app</strong>;</li>
+        <li>the Moniilog <strong>web app</strong>;</li>
+        <li>the Moniilog <strong>WhatsApp bot</strong>, which lets you log and query transactions by chat;</li>
+        <li>this <strong>website</strong>.</li>
       </ul>
       <p>
         For anything in this policy, contact{' '}
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
       <div className="callout">
         <ul>
           <li>Your financial records are yours. We do not sell them, rent them, or use them for advertising.</li>
-          <li>MoniLog works offline: entries are written to your device first.</li>
+          <li>Moniilog works offline: entries are written to your device first.</li>
           <li>If you create an account and sign in, your ledger is synced to Google Firebase so it appears on your other devices and in WhatsApp.</li>
           <li>The WhatsApp bot only reads messages you send to it, and only replies to numbers you have linked yourself.</li>
           <li>You can export your data at any time, and you can ask us to delete everything.</li>
@@ -66,12 +66,12 @@ export default function PrivacyPolicyPage() {
               <td>Onboarding and settings</td>
             </tr>
             <tr>
-              <td><strong>WhatsApp messages</strong> — your WhatsApp phone number and the text of messages you send to the MoniLog bot</td>
+              <td><strong>WhatsApp messages</strong> — your WhatsApp phone number and the text of messages you send to the Moniilog bot</td>
               <td>Messaging the bot</td>
             </tr>
             <tr>
-              <td><strong>Beta program details</strong> — your email address, an invite code if you used one, and your acceptance of the Beta Tester Agreement</td>
-              <td>Beta signup, waitlist, and feedback forms on this website</td>
+              <td><strong>Early sign-up details</strong> — your email address, an invite code if you used one, and the agreement you accepted</td>
+              <td>The sign-up, waitlist, and feedback forms this website used to have</td>
             </tr>
           </tbody>
         </table>
@@ -96,8 +96,8 @@ export default function PrivacyPolicyPage() {
       </ul>
       <p>
         We do <strong>not</strong> collect your contacts, your location, your photos, your bank
-        credentials, or your SMS messages. MoniLog never connects to your bank or mobile money
-        account: every figure in MoniLog is one you entered yourself.
+        credentials, or your SMS messages. Moniilog never connects to your bank or mobile money
+        account: every figure in Moniilog is one you entered yourself.
       </p>
 
       <h2 id="how-we-use-it">4. How we use your information</h2>
@@ -119,7 +119,7 @@ export default function PrivacyPolicyPage() {
               <td>WhatsApp phone number, message text</td>
             </tr>
             <tr>
-              <td>Identify which MoniLog account a WhatsApp number belongs to</td>
+              <td>Identify which Moniilog account a WhatsApp number belongs to</td>
               <td>Phone number, account id</td>
             </tr>
             <tr>
@@ -127,7 +127,7 @@ export default function PrivacyPolicyPage() {
               <td>Diagnostics, usage events, server logs</td>
             </tr>
             <tr>
-              <td>Run the closed beta — invite codes, tester records, feedback, and beta updates</td>
+              <td>Keep early sign-up records until they are removed</td>
               <td>Email address, invite code, agreement acceptance</td>
             </tr>
             <tr>
@@ -145,13 +145,13 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="whatsapp">5. The WhatsApp bot</h2>
       <p>
-        MoniLog offers an optional WhatsApp bot built on the WhatsApp Business Platform (Meta&rsquo;s
+        Moniilog offers an optional WhatsApp bot built on the WhatsApp Business Platform (Meta&rsquo;s
         Cloud API). Using it is entirely voluntary — the app works fully without it.
       </p>
       <ul>
         <li>
           <strong>You opt in by linking your number.</strong> The bot only responds to phone numbers
-          that have been linked to a MoniLog account. An unlinked number gets a message explaining
+          that have been linked to a Moniilog account. An unlinked number gets a message explaining
           how to link, and nothing is stored.
         </li>
         <li>
@@ -161,7 +161,7 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>What happens to a message.</strong> The text is parsed to work out an amount, date,
-          category, and account, and the resulting transaction is saved to your MoniLog ledger. The
+          category, and account, and the resulting transaction is saved to your Moniilog ledger. The
           note you typed is stored as part of that transaction. We do not keep a separate transcript
           of your chat.
         </li>
@@ -184,7 +184,7 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="where-stored">6. Where your data is stored</h2>
       <p>
-        MoniLog is offline-first. Entries are written to storage on your own device (the Android
+        Moniilog is offline-first. Entries are written to storage on your own device (the Android
         app&rsquo;s local database, or your browser&rsquo;s storage on the web) and work with no
         connection at all. If you are signed in, that data is also synced to the cloud so it reaches
         your other devices and the WhatsApp bot.
@@ -200,7 +200,7 @@ export default function PrivacyPolicyPage() {
       <h2 id="sharing">7. Who else processes your data</h2>
       <p>
         We do not sell your personal information and we do not share it with advertisers. We use a
-        small number of service providers to run MoniLog, and they may only process your data on our
+        small number of service providers to run Moniilog, and they may only process your data on our
         instructions:
       </p>
       <div className="table-scroll">
@@ -208,7 +208,7 @@ export default function PrivacyPolicyPage() {
           <thead>
             <tr>
               <th>Provider</th>
-              <th>What it does for MoniLog</th>
+              <th>What it does for Moniilog</th>
             </tr>
           </thead>
           <tbody>
@@ -218,7 +218,7 @@ export default function PrivacyPolicyPage() {
             </tr>
             <tr>
               <td>Meta Platforms (WhatsApp Business Platform)</td>
-              <td>Delivering messages between you and the MoniLog bot</td>
+              <td>Delivering messages between you and the Moniilog bot</td>
             </tr>
             <tr>
               <td>Railway</td>
@@ -230,7 +230,7 @@ export default function PrivacyPolicyPage() {
             </tr>
             <tr>
               <td>Supabase</td>
-              <td>Storing beta invite codes and the beta waitlist</td>
+              <td>Storing early sign-up records</td>
             </tr>
           </tbody>
         </table>
@@ -245,7 +245,7 @@ export default function PrivacyPolicyPage() {
         <li><strong>Your ledger and account:</strong> kept until you delete the data or ask us to close your account.</li>
         <li><strong>Local device data:</strong> stays on your device until you clear it, reset the app data, or uninstall the app.</li>
         <li><strong>Server and diagnostic logs:</strong> kept for a short troubleshooting window and then rotated out.</li>
-        <li><strong>Beta waitlist and tester records:</strong> kept for the duration of the beta program, then removed.</li>
+        <li><strong>Early sign-up records:</strong> removed once they are no longer needed, or when you ask.</li>
       </ul>
 
       <h2 id="your-rights">9. Your choices and rights</h2>
@@ -253,7 +253,7 @@ export default function PrivacyPolicyPage() {
         <li><strong>Access and export.</strong> Export your transactions to CSV, or take a full local backup, from the app&rsquo;s data settings.</li>
         <li><strong>Correct.</strong> Edit or delete any entry in the app, or send <em>edit</em> and <em>undo</em> to the WhatsApp bot.</li>
         <li><strong>Delete.</strong> Reset local app data from settings, or request full deletion of your account and cloud data — see <a href="/data-deletion">Delete your data</a>.</li>
-        <li><strong>Withdraw consent.</strong> Sign out to stop syncing, unlink your phone number to stop using WhatsApp, or stop using MoniLog entirely.</li>
+        <li><strong>Withdraw consent.</strong> Sign out to stop syncing, unlink your phone number to stop using WhatsApp, or stop using Moniilog entirely.</li>
         <li><strong>Complain.</strong> If you are unhappy with how we handle your data, write to us first — we would rather fix it directly.</li>
       </ul>
       <p>
@@ -269,21 +269,21 @@ export default function PrivacyPolicyPage() {
         <li>Access to production credentials is limited to the people who operate the service.</li>
       </ul>
       <p>
-        No system is perfectly secure, and MoniLog is beta software. Please keep your own backups
-        using the export feature, and do not rely on the beta as your only financial record.
+        No system is perfectly secure, so please keep your own backups
+        using the export feature, and do not rely on Moniilog as your only financial record.
       </p>
 
       <h2 id="children">11. Children</h2>
       <p>
-        MoniLog is not directed at children under 16, and we do not knowingly collect their data. If
+        Moniilog is not directed at children under 16, and we do not knowingly collect their data. If
         you believe a child has given us personal information, contact us and we will delete it.
       </p>
 
       <h2 id="changes">12. Changes to this policy</h2>
       <p>
         We will update this page when our practices change, and we will change the &ldquo;last
-        updated&rdquo; date at the top. If a change is significant, we will tell beta testers
-        directly. Continuing to use MoniLog after an update means you accept the revised policy.
+        updated&rdquo; date at the top. If a change is significant, we will say so
+        on this website. Continuing to use Moniilog after an update means you accept the revised policy.
       </p>
 
       <h2 id="contact">13. Contact us</h2>

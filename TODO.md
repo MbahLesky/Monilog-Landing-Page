@@ -11,6 +11,7 @@
 - ~~[x] **LND-003:** Create feature showcase highlighting offline-first privacy, multi-platform sync, and WhatsApp bot~~
 - ~~[x] **LND-004:** Implement responsive navigation, hero section, interactive FAQs, and dark mode styling~~
 - ~~[x] **LND-005:** Provide direct Android APK download hosting for distribution~~
+- ~~[x] **LND-009:** Redesign the landing page with a real WhatsApp recording and real app screenshots~~
 
 ---
 
@@ -22,4 +23,3 @@
 
 ## 3. Proposed Upcoming Tasks (Pending Approval)
 - [ ] **LND-008: Production Hosting Deployment**: Deploy landing page to Vercel or Netlify with custom domain (`moniilog.com`).
-- [ ] **LND-009: Product Demo Video / Interactive Mockup**: Embed interactive preview or video walkthrough of mobile & WhatsApp experience.

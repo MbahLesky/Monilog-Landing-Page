@@ -14,7 +14,7 @@ Moniilog Landing Page is the public marketing website showcasing Moniilog's offl
 - **Product Showcase:** Highlights offline-first SQLite/IndexedDB architecture, Supabase cloud sync, and WhatsApp financial bot.
 - **Direct APK Distribution:** Hosted Android APK download buttons.
 - **Interactive FAQ & Feature Previews:** Responsive FAQ accordion and detailed capability sections.
-- **Modern Responsive Design:** Built with Next.js 15, Tailwind CSS, and Framer Motion.
+- **Modern Responsive Design:** Built with Next.js 15 and Tailwind CSS.
 
 ---
 
