@@ -1,7 +1,8 @@
 import LegalPage from '../../components/LegalPage';
 
 export const metadata = {
-  title: 'Terms of Use | Moniilog',
+  title: 'Terms of Use',
+  alternates: { canonical: '/terms' },
   description:
     'The terms that apply when you use the Moniilog Android app, web app, WhatsApp bot, and website.'
 };

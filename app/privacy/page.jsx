@@ -1,7 +1,8 @@
 import LegalPage from '../../components/LegalPage';
 
 export const metadata = {
-  title: 'Privacy Policy | Moniilog',
+  title: 'Privacy Policy',
+  alternates: { canonical: '/privacy' },
   description:
     'How Moniilog collects, uses, stores, and deletes your information across the Android app, the web app, and the WhatsApp bot.'
 };

@@ -1,7 +1,8 @@
 import LegalPage from '../../components/LegalPage';
 
 export const metadata = {
-  title: 'Delete your data | Moniilog',
+  title: 'Delete your data',
+  alternates: { canonical: '/data-deletion' },
   description:
     'How to delete your Moniilog data — on your device, in the cloud, and for the WhatsApp bot — and how to request full account deletion.'
 };
