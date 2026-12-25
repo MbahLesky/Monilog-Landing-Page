@@ -3,6 +3,7 @@ import DotField from '../components/DotField';
 import HeroVideo from '../components/HeroVideo';
 import Icon from '../components/Icon';
 import SiteHeader from '../components/SiteHeader';
+import StructuredData from '../components/StructuredData';
 import WebScreens from '../components/WebScreens';
 import {
   apkDownloadUrl,
@@ -18,6 +19,8 @@ import {
   webPoints
 } from '../lib/landingContent';
 import s from './landing.module.css';
+
+export const metadata = { alternates: { canonical: '/' } };
 
 function Points({ items }) {
   return (
@@ -45,6 +48,7 @@ function PrivacyPoint({ icon, title, children }) {
 export default function Home() {
   return (
     <div className={s.page}>
+      <StructuredData />
       <SiteHeader />
 
       <main>
