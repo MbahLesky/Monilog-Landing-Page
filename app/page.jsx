@@ -1,175 +1,257 @@
-'use client';
-
-import { useState } from 'react';
-import { FullPageScrollProvider, ScrollViewport, useFullPageScroll } from '../components/FullPageScroll';
-import Slide from '../components/Slide';
-import ProgressBar from '../components/ProgressBar';
-import HeroSection from './sections/HeroSection';
-import FeaturesSection from './sections/FeaturesSection';
-import ScreenshotsSection from './sections/ScreenshotsSection';
-import ComingSoonSection from './sections/ComingSoonSection';
-import WhyMonilogSection from './sections/WhyMonilogSection';
-import FAQSection from './sections/FAQSection';
-import Footer from './sections/Footer';
+import Link from 'next/link';
+import DotField from '../components/DotField';
+import HeroVideo from '../components/HeroVideo';
+import Icon from '../components/Icon';
+import SiteHeader from '../components/SiteHeader';
+import WebScreens from '../components/WebScreens';
 import {
-  navItems,
   apkDownloadUrl,
+  chatApps,
+  chatWays,
+  faqs,
+  importSteps,
+  mainFeatures,
+  mobilePoints,
+  moreFeatures,
+  steps,
   webAppUrl,
-  features,
-  screenshotItems,
-  whyItems,
-  roadmapItems,
-  faqs
+  webPoints
 } from '../lib/landingContent';
+import s from './landing.module.css';
 
-function SiteHeader() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { activeId, containerRef } = useFullPageScroll();
-
-  const toId = (item) => item.toLowerCase().replace(/\s+/g, '-');
-
-  const scrollTo = (id) => (e) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const el = containerRef.current?.querySelector(`#${id}`);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
+function Points({ items }) {
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-slate-800/80 bg-slate-950/95 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8">
-        <a href="#hero" onClick={scrollTo('hero')} className="flex items-center gap-3 text-2xl font-bold tracking-tight text-white">
-          <img
-            src="/icons/monilog_icon.png"
-            alt="Moniilog logo"
-            className="h-10 w-10 rounded-2xl border border-primary bg-primary/15 object-cover"
-          />
-          Moniilog
-        </a>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
-          {navItems.map((item) => {
-            const id = toId(item);
-            return (
-              <a
-                key={item}
-                href={`#${id}`}
-                onClick={scrollTo(id)}
-                className={`transition hover:text-primary ${activeId === id ? 'text-primary' : ''}`}
-              >
-                {item}
-              </a>
-            );
-          })}
-        </nav>
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href={webAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:bg-slate-800"
-          >
-            Launch Web App
-          </a>
-          <a
-            href={apkDownloadUrl}
-            download
-            className="rounded-full bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-md shadow-primary/20 transition hover:opacity-95"
-          >
-            Download App
-          </a>
-        </div>
-        <button
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="inline-flex items-center rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200 shadow-sm transition hover:bg-slate-800 md:hidden"
-        >
-          {mobileMenuOpen ? 'Close' : 'Menu'}
-        </button>
-      </div>
-      <ProgressBar />
-      {mobileMenuOpen && (
-        <div className="border-t border-slate-800 bg-slate-950 pb-6 md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 pt-6 sm:px-8">
-            {navItems.map((item) => {
-              const id = toId(item);
-              return (
-                <a
-                  key={item}
-                  href={`#${id}`}
-                  onClick={scrollTo(id)}
-                  className="rounded-3xl border border-slate-800 bg-slate-900 px-5 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-800 hover:text-primary"
-                >
-                  {item}
-                </a>
-              );
-            })}
-            <a
-              href={webAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full border border-slate-700 bg-slate-900 px-5 py-3 text-center text-sm font-semibold text-slate-100 transition hover:bg-slate-800"
-            >
-              Launch Web App
-            </a>
-            <a
-              href={apkDownloadUrl}
-              download
-              onClick={() => setMobileMenuOpen(false)}
-              className="rounded-full bg-gradient-to-r from-primary to-secondary px-5 py-3 text-center text-sm font-semibold text-slate-950 transition hover:opacity-95"
-            >
-              Download App
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
+    <ul className={s.points}>
+      {items.map((item) => (
+        <li key={item}><Icon name="check" /><span>{item}</span></li>
+      ))}
+    </ul>
+  );
+}
+
+function IconBox({ name }) {
+  return <span className={s.iconBox}><Icon name={name} /></span>;
+}
+
+function PrivacyPoint({ icon, title, children }) {
+  return (
+    <div className={s.iconRow}>
+      <IconBox name={icon} />
+      <div><h3>{title}</h3><p>{children}</p></div>
+    </div>
   );
 }
 
 export default function Home() {
   return (
-    <FullPageScrollProvider>
+    <div className={s.page}>
       <SiteHeader />
 
-      <ScrollViewport>
-        {/* Slide 1: Hero */}
-        <Slide id="hero" className="pt-28">
-          <div className="pointer-events-none absolute left-0 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-          <div className="pointer-events-none absolute right-0 top-24 h-72 w-72 translate-x-1/3 rounded-full bg-secondary/15 blur-3xl" />
-          <HeroSection apkDownloadUrl={apkDownloadUrl} />
-        </Slide>
-
-        {/* Slide 2: Features */}
-        <Slide id="features">
-          <FeaturesSection features={features} />
-        </Slide>
-
-        {/* Slide 3: Screenshots */}
-        <Slide id="screenshots" className="text-white">
-          <ScreenshotsSection screenshotItems={screenshotItems} />
-        </Slide>
-
-        {/* Slide 4: Why Moniilog */}
-        <Slide id="why-moniilog">
-          <WhyMonilogSection whyItems={whyItems} />
-        </Slide>
-
-        {/* Slide 5: Coming Soon */}
-        <Slide id="coming-soon">
-          <ComingSoonSection roadmapItems={roadmapItems} />
-        </Slide>
-
-        {/* Tail: FAQ + Footer */}
-        <div className="snap-tail bg-slate-950 text-slate-100">
-          <section id="faq" className="px-6 py-24 sm:px-8 lg:px-10">
-            <div className="mx-auto max-w-7xl">
-              <FAQSection faqs={faqs} />
+      <main>
+        <section id="top" className={s.hero}>
+          <DotField tone="light" className={s.dots} />
+          <div className={`${s.wrap} ${s.heroText}`}>
+            <p className={s.question}>Do you know how much is in each of your accounts right now?</p>
+            <h1>Track your income and expenses <span>in under 30 seconds</span></h1>
+            <p className={s.lead}>Cash, bank and Mobile Money, all in one free app.</p>
+            <div className={s.actions}>
+              <a href={apkDownloadUrl} download className={`${s.button} ${s.primary}`}>Download for Android</a>
+              <a href={webAppUrl} className={`${s.button} ${s.secondary}`}>Open web app</a>
             </div>
-          </section>
+            <ul className={s.facts}>
+              {['Free', 'Works without internet', 'English and French'].map((fact) => (
+                <li key={fact}><Icon name="check" size={18} />{fact}</li>
+              ))}
+            </ul>
+          </div>
+          <HeroVideo />
+        </section>
 
-          <Footer />
+        <section id="ways" className={s.tinted}>
+          <DotField tone="quiet" className={s.dots} />
+          <div className={`${s.wrap} ${s.ways}`}>
+            <div className={s.chat}>
+              <div className={s.heading}>
+                <h2>Ways to use Moniilog</h2>
+                <p className={s.lead}>
+                  Record and check your money in a chat, in the mobile app or in your browser. Use one, or all of them.
+                </p>
+              </div>
+              <div className={s.chatApps}>
+                <h3>In your chat apps</h3>
+                <ul>
+                  {chatApps.map(({ name, icon, live }) => (
+                    <li key={name}>
+                      <IconBox name={icon} />
+                      {name}
+                      <span className={live ? s.tagLive : s.tagSoon}>{live ? 'Available now' : 'Coming soon'}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ol className={s.cards}>
+                {chatWays.map(({ title, text, image, alt }, i) => (
+                  <li key={title}>
+                    <img src={image} alt={alt} width="900" height="1000" loading="lazy" />
+                    <div><h4><span>{i + 1}.</span> {title}</h4><p>{text}</p></div>
+                  </li>
+                ))}
+              </ol>
+              <p className={s.promise}>Moniilog shows you what it understood. Nothing is saved until you say yes.</p>
+            </div>
+
+            <div className={`${s.split} ${s.centered}`}>
+              <img
+                src="/landing/home.jpg"
+                alt="Home screen of the Moniilog mobile app, with the balance, accounts and recent transactions"
+                width="900"
+                height="1893"
+                loading="lazy"
+                className={s.phone}
+              />
+              <div className={s.stack}>
+                <div className={s.subheading}>
+                  <h3>On your phone, with the mobile app</h3>
+                  <p className={s.lead}>For Android.</p>
+                </div>
+                <Points items={mobilePoints} />
+              </div>
+            </div>
+
+            <div className={s.web}>
+              <div className={s.split}>
+                <div className={s.subheading}>
+                  <h3>In your browser, with the web app</h3>
+                  <p className={s.lead}>
+                    Open <a href={webAppUrl}>web.moniilog.com</a> on a computer, an iPhone or any other phone.
+                  </p>
+                </div>
+                <Points items={webPoints} />
+              </div>
+              <WebScreens />
+            </div>
+          </div>
+        </section>
+
+        <section id="how">
+          <div className={`${s.wrap} ${s.section}`}>
+            <h2>How it works</h2>
+            <ol className={s.steps}>
+              {steps.map(({ title, text }, i) => (
+                <li key={title}><span aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="features" className={s.ruled}>
+          <div className={`${s.wrap} ${s.section}`}>
+            <h2>What you can do with Moniilog</h2>
+            <div className={s.features}>
+              {mainFeatures.map(({ title, text, image, alt }) => (
+                <article key={title}>
+                  <img src={image} alt={alt} width="900" height="1075" loading="lazy" />
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </article>
+              ))}
+            </div>
+            <ul className={s.more}>
+              {moreFeatures.map(({ icon, title, text }) => (
+                <li key={title} className={s.iconRow}>
+                  <IconBox name={icon} />
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="import" className={s.tinted}>
+          <DotField tone="quiet" className={s.dots} />
+          <div className={`${s.wrap} ${s.import}`}>
+            <div className={`${s.split} ${s.bottom}`}>
+              <div className={s.stack}>
+                <div className={s.heading}>
+                  <h2>Bring your records from Google Sheets</h2>
+                  <p className={s.lead}>If you already track your money in a sheet, you do not have to start again.</p>
+                </div>
+                <ol className={s.importSteps}>
+                  {importSteps.map((step, i) => (
+                    <li key={step}><strong>{i + 1}.</strong><span>{step}</span></li>
+                  ))}
+                </ol>
+              </div>
+              <div className={s.soonCard}>
+                <span className={s.tagSoon}>Coming soon</span>
+                <h3>Any Excel file or sheet, in any layout</h3>
+                <p>Moniilog will read your file with AI and arrange it for you. You check it before anything is saved.</p>
+              </div>
+            </div>
+            <img
+              src="/landing/web-import.jpg"
+              alt="Import screen of the Moniilog web app, asking for a CSV file"
+              width="1520"
+              height="302"
+              loading="lazy"
+              className={s.importScreen}
+            />
+          </div>
+        </section>
+
+        <section id="privacy">
+          <div className={`${s.wrap} ${s.padded} ${s.split} ${s.centered} ${s.privacy}`}>
+            <div className={s.privacyPoints}>
+              <h2>Moniilog never touches your money</h2>
+              <PrivacyPoint icon="shield" title="It only knows what you record">
+                It does not connect to your bank or Mobile Money, and it cannot send or withdraw anything.
+              </PrivacyPoint>
+              <PrivacyPoint icon="lock" title="You can lock the app">
+                Your records are not sold and are not used for advertising.
+              </PrivacyPoint>
+              <PrivacyPoint icon="trash" title="You can delete your data">
+                <Link href="/data-deletion">See how to delete it</Link>, on your phone and online.
+              </PrivacyPoint>
+            </div>
+            <figure className={s.founder}>
+              <DotField tone="dark" className={s.dots} />
+              <blockquote>
+                Many of us keep money in cash, in the bank and on Mobile Money, then wonder where it went. I built
+                Moniilog to show you, in very little time and without several apps.
+              </blockquote>
+              <figcaption><strong>Lespa</strong><span>Founder of Moniilog</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="questions" className={s.ruled}>
+          <div className={`${s.wrap} ${s.padded} ${s.split} ${s.questions}`}>
+            <h2>Questions</h2>
+            <div className={s.faqs}>
+              {faqs.map(({ q, a }) => (
+                <details key={q}>
+                  <summary>{q}<Icon name="plus" /></summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="get" className={s.get}>
+        <DotField tone="dark" className={s.dots} />
+        <div className={`${s.wrap} ${s.getInner}`}>
+          <h2>Know where your money goes</h2>
+          <a href={apkDownloadUrl} download className={`${s.button} ${s.bright}`}>Download for Android, free</a>
+          <footer>
+            <span>© 2026 Moniilog</span>
+            <a href="mailto:mbahlesky4@gmail.com">Contact</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/data-deletion">Delete your data</Link>
+          </footer>
         </div>
-      </ScrollViewport>
-    </FullPageScrollProvider>
+      </div>
+    </div>
   );
 }

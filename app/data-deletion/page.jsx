@@ -1,17 +1,17 @@
 import LegalPage from '../../components/LegalPage';
 
 export const metadata = {
-  title: 'Delete your data | MoniLog',
+  title: 'Delete your data | Moniilog',
   description:
-    'How to delete your MoniLog data — on your device, in the cloud, and for the WhatsApp bot — and how to request full account deletion.'
+    'How to delete your Moniilog data — on your device, in the cloud, and for the WhatsApp bot — and how to request full account deletion.'
 };
 
 export default function DataDeletionPage() {
   return (
     <LegalPage
       title="Delete your data"
-      updated="21 August 2026"
-      summary="You can clear MoniLog from your device yourself, and you can ask us to erase your account and everything synced to the cloud. Here is exactly how, and what happens after."
+      updated="25 December 2026"
+      summary="You can clear Moniilog from your device yourself, and you can ask us to erase your account and everything synced to the cloud. Here is exactly how, and what happens after."
     >
       <h2 id="on-device">1. Delete the data on your device</h2>
       <p>You control this yourself, and it takes effect immediately:</p>
@@ -49,11 +49,11 @@ export default function DataDeletionPage() {
 
       <h2 id="full-deletion">3. Request full deletion of your account and cloud data</h2>
       <p>
-        Email <a href="mailto:mbahlesky4@gmail.com?subject=Delete%20my%20MoniLog%20data">
+        Email <a href="mailto:mbahlesky4@gmail.com?subject=Delete%20my%20Moniilog%20data">
           mbahlesky4@gmail.com
         </a>{' '}
-        with the subject <strong>&ldquo;Delete my MoniLog data&rdquo;</strong>, sent from the email
-        address on your MoniLog account. Include your WhatsApp number if you used the bot, so we can
+        with the subject <strong>&ldquo;Delete my Moniilog data&rdquo;</strong>, sent from the email
+        address on your Moniilog account. Include your WhatsApp number if you used the bot, so we can
         find the link record.
       </p>
       <p>We verify that the request comes from the account holder, then delete:</p>
@@ -61,7 +61,7 @@ export default function DataDeletionPage() {
         <li>your Firebase Authentication account (email, name, profile photo, phone number);</li>
         <li>every record stored under your user id — transactions, accounts, categories, transfers, settings, and notification preferences;</li>
         <li>the link between your WhatsApp number and your account;</li>
-        <li>your beta tester record, and your email address on the beta waitlist.</li>
+        <li>your early sign-up record, and your email address on the waitlist, if you had one.</li>
       </ul>
       <p>
         We confirm by email once it is done, normally within <strong>30 days</strong>. Deletion is
