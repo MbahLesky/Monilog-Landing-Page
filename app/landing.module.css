@@ -436,12 +436,27 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border: 10px solid var(--ink);
+  border: 8px solid var(--teal);
   border-top: 0;
   border-radius: 0 0 clamp(26px, 3.4vw, 48px) clamp(26px, 3.4vw, 48px);
-  background: #0b141a;
+  background: #f4efe8;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 10%, #000 24%);
   mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 10%, #000 24%);
+}
+
+/* The shadow sits on the wrapper because the video's fade would cut it off. */
+.heroFrame {
+  position: relative;
+  filter: drop-shadow(0 22px 30px rgba(8, 134, 127, 0.3)) drop-shadow(0 3px 6px rgba(2, 6, 23, 0.1));
+}
+
+.heroFrame::before {
+  content: '';
+  position: absolute;
+  inset: 6% -14% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(8, 210, 181, 0.3), rgba(8, 210, 181, 0));
 }
 
 .heroCaption {
@@ -450,7 +465,7 @@
   align-items: center;
   justify-content: center;
   gap: 0 8px;
-  margin-top: 8px;
+  margin-top: 28px;
   color: var(--text);
   font-size: 15px;
 }
@@ -525,6 +540,7 @@
   aspect-ratio: 9 / 10;
   object-fit: cover;
   border-radius: 12px;
+  border: 1px solid var(--line);
 }
 
 .cards li > div {
@@ -661,6 +677,11 @@
   gap: 32px 24px;
   padding-top: 40px;
   border-top: 1px solid var(--line);
+}
+
+.more .tagSoon {
+  align-self: flex-start;
+  margin-top: 4px;
 }
 
 .page .more h3 {

@@ -11,28 +11,24 @@ export default function DataDeletionPage() {
   return (
     <LegalPage
       title="Delete your data"
-      updated="25 December 2026"
-      summary="You can clear Moniilog from your device yourself, and you can ask us to erase your account and everything synced to the cloud. Here is exactly how, and what happens after."
+      updated="28 December 2026"
+      summary="You can erase your records or your whole account yourself, in the app. You can also ask us to do it. Here is how, and what happens after."
     >
-      <h2 id="on-device">1. Delete the data on your device</h2>
-      <p>You control this yourself, and it takes effect immediately:</p>
+      <h2 id="in-the-app">1. Delete it yourself in the app</h2>
+      <p>Both choices are in <em>Settings</em>, in the Android app (version 1.5.0 or later) and in the web app:</p>
       <ul>
         <li>
-          <strong>Android app:</strong> open <em>Settings &rarr; Reset app data</em>. This clears
-          transactions, accounts, categories, reminders, and sync history from the phone. Uninstalling
-          the app also removes them.
+          <strong>Reset my data</strong> erases your transactions, transfers, budgets and repeating
+          transactions. Accounts and categories go back to the start, at 0. If you are signed in, this
+          also erases them online. You stay signed in and your settings stay.
         </li>
         <li>
-          <strong>Web app:</strong> open <em>Settings &rarr; Reset app data</em> to clear the ledger
-          stored in that browser.
+          <strong>Delete account</strong> erases your login and everything you recorded, and disconnects
+          WhatsApp.
         </li>
       </ul>
       <div className="callout">
-        <p>
-          Resetting local data does not delete anything already synced to the cloud, and it does not
-          close your account. If you are signed in, signing back in will pull your ledger down again.
-          To erase the cloud copy, use the request below.
-        </p>
+        <p>You cannot undo either one. Download a backup first if you want to keep a copy.</p>
       </div>
 
       <h2 id="whatsapp">2. Stop using the WhatsApp bot</h2>
@@ -48,9 +44,9 @@ export default function DataDeletionPage() {
         </li>
       </ul>
 
-      <h2 id="full-deletion">3. Request full deletion of your account and cloud data</h2>
+      <h2 id="full-deletion">3. Ask us to delete your account instead</h2>
       <p>
-        Email <a href="mailto:mbahlesky4@gmail.com?subject=Delete%20my%20Moniilog%20data">
+        If you cannot open the app, email <a href="mailto:mbahlesky4@gmail.com?subject=Delete%20my%20Moniilog%20data">
           mbahlesky4@gmail.com
         </a>{' '}
         with the subject <strong>&ldquo;Delete my Moniilog data&rdquo;</strong>, sent from the email
