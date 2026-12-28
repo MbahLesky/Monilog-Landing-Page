@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="25 December 2026"
+      updated="28 December 2026"
       summary="Moniilog is a personal finance tracker. This policy explains what information we collect, why we collect it, where it is stored, and how you can get it back or delete it — across the Android app, the web app, and the Moniilog WhatsApp bot."
     >
       <h2 id="who-we-are">1. Who we are</h2>
@@ -36,9 +36,10 @@ export default function PrivacyPolicyPage() {
         <ul>
           <li>Your financial records are yours. We do not sell them, rent them, or use them for advertising.</li>
           <li>Moniilog works offline: entries are written to your device first.</li>
-          <li>If you create an account and sign in, your ledger is synced to Google Firebase so it appears on your other devices and in WhatsApp.</li>
-          <li>The WhatsApp bot only reads messages you send to it, and only replies to numbers you have linked yourself.</li>
-          <li>You can export your data at any time, and you can ask us to delete everything.</li>
+          <li>If you create an account and sign in, your records are synced to our online database, hosted by Supabase, so they appear on your other devices and in WhatsApp.</li>
+          <li>The WhatsApp bot only reads what you send to it, and only records for numbers linked to an account.</li>
+          <li>The bot uses Google&rsquo;s Gemini AI to understand your messages, voice notes and receipt photos. <a href="#ai">See what is sent to Google.</a></li>
+          <li>You can export your data, reset it, or delete your account at any time in the app.</li>
         </ul>
       </div>
 
@@ -59,7 +60,7 @@ export default function PrivacyPolicyPage() {
               <td>Signing up with email or Google, or adding your phone number in the app</td>
             </tr>
             <tr>
-              <td><strong>Financial records</strong> — transaction amounts, dates, categories, notes, account names and balances, transfers</td>
+              <td><strong>Financial records</strong> — transaction amounts, dates, categories, notes, account names and balances, transfers, budgets, repeating transactions</td>
               <td>Entries you create in the app, import from CSV, or send to the WhatsApp bot</td>
             </tr>
             <tr>
@@ -67,7 +68,7 @@ export default function PrivacyPolicyPage() {
               <td>Onboarding and settings</td>
             </tr>
             <tr>
-              <td><strong>WhatsApp messages</strong> — your WhatsApp phone number and the text of messages you send to the Moniilog bot</td>
+              <td><strong>What you send to the WhatsApp bot</strong> — your WhatsApp phone number, your text messages, your voice notes, and your receipt photos with their captions</td>
               <td>Messaging the bot</td>
             </tr>
             <tr>
@@ -85,9 +86,14 @@ export default function PrivacyPolicyPage() {
           Performance Monitoring), including device model, operating system version, and app version.
         </li>
         <li>
-          <strong>Usage events.</strong> Anonymous product analytics such as &ldquo;transaction
-          created&rdquo; or &ldquo;screen viewed&rdquo; (Firebase Analytics), and page views on this
-          website (Vercel Analytics). These events do not include your financial figures.
+          <strong>Usage events.</strong> In the Android app, actions such as &ldquo;transaction
+          created&rdquo; (Firebase Analytics). When you are signed in, these are linked to your
+          account id, not to your name or email. On this website and in the web app, page views
+          (Vercel Analytics). None of these include your financial figures.
+        </li>
+        <li>
+          <strong>Notification id.</strong> The Android app gets an id for your device from Firebase
+          Cloud Messaging, the service that delivers notifications.
         </li>
         <li>
           <strong>Server logs.</strong> Our services record technical logs — timestamps, error
@@ -96,9 +102,16 @@ export default function PrivacyPolicyPage() {
         </li>
       </ul>
       <p>
-        We do <strong>not</strong> collect your contacts, your location, your photos, your bank
-        credentials, or your SMS messages. Moniilog never connects to your bank or mobile money
-        account: every figure in Moniilog is one you entered yourself.
+        We do <strong>not</strong> collect your contacts, your location, or your bank or mobile money
+        PINs and passwords. The app does not look through your photos or read the SMS on your phone.
+        We only get a photo or the text of an SMS if you choose to send it. Moniilog never connects to
+        your bank or mobile money account: every figure comes from something you typed, imported, or
+        sent.
+      </p>
+      <p>
+        From version 1.7.0 of the Android app, you can share a Mobile Money SMS to Moniilog. The app
+        reads that one message on your phone and saves the amount, fee, date, name, and transaction ID
+        as a record. It does not save the phone number or the balance in the message.
       </p>
 
       <h2 id="how-we-use-it">4. How we use your information</h2>
@@ -117,7 +130,7 @@ export default function PrivacyPolicyPage() {
             </tr>
             <tr>
               <td>Answer your WhatsApp messages and write the entries they describe</td>
-              <td>WhatsApp phone number, message text</td>
+              <td>WhatsApp phone number, messages, voice notes, receipt photos, and the account and category names needed to understand a correction</td>
             </tr>
             <tr>
               <td>Identify which Moniilog account a WhatsApp number belongs to</td>
@@ -151,9 +164,9 @@ export default function PrivacyPolicyPage() {
       </p>
       <ul>
         <li>
-          <strong>You opt in by linking your number.</strong> The bot only responds to phone numbers
-          that have been linked to a Moniilog account. An unlinked number gets a message explaining
-          how to link, and nothing is stored.
+          <strong>You opt in by linking your number.</strong> The bot only records for phone numbers
+          that are linked to a Moniilog account. Any other number gets a message explaining how to
+          link. We do not save its message, or open its voice notes and photos.
         </li>
         <li>
           <strong>We only see messages you send to the bot.</strong> We have no access to any other
@@ -161,10 +174,20 @@ export default function PrivacyPolicyPage() {
           number that messages us.
         </li>
         <li>
-          <strong>What happens to a message.</strong> The text is parsed to work out an amount, date,
-          category, and account, and the resulting transaction is saved to your Moniilog ledger. The
-          note you typed is stored as part of that transaction. We do not keep a separate transcript
-          of your chat.
+          <strong>What happens to a message.</strong> The bot works out the amount, date, category, and
+          account, then shows you the entry. It is saved to your records only after you say yes. A
+          short description, taken from your words or your receipt, is saved with it. We do not keep a
+          separate transcript of your chat.
+        </li>
+        <li>
+          <strong>Voice notes and photos.</strong> We download the file from WhatsApp to read it and
+          do not save it in our database. Only the entry you confirm is kept.
+        </li>
+        <li>
+          <strong>Entries waiting for your answer.</strong> An entry you have not confirmed can be
+          saved for 15 minutes. After you save one, we keep a temporary copy so you can correct it by
+          chat for an hour. A temporary copy is removed or replaced the next time you use the bot
+          after that.
         </li>
         <li>
           <strong>Replies.</strong> Replies are delivered through Meta&rsquo;s WhatsApp Business
@@ -177,11 +200,39 @@ export default function PrivacyPolicyPage() {
           send. We do not send marketing, promotions, or newsletters over WhatsApp.
         </li>
         <li>
-          <strong>Stopping.</strong> Stop messaging the bot at any time, ask us to unlink your
-          number, or block the number in WhatsApp. Unlinking does not delete your ledger — see{' '}
+          <strong>Stopping.</strong> Stop messaging the bot at any time, disconnect WhatsApp in the app settings, or block the
+          number in WhatsApp. Unlinking does not delete your ledger — see{' '}
           <a href="/data-deletion">deleting your data</a>.
         </li>
       </ul>
+
+      <h3 id="ai">Google&rsquo;s Gemini AI</h3>
+      <p>
+        People write and speak in many ways, so the bot uses Gemini, an AI service from Google, to
+        understand them. When you use the bot, we may send Google:
+      </p>
+      <ul>
+        <li>the text of your message;</li>
+        <li>your voice note, or your receipt photo and its caption;</li>
+        <li>
+          when you write just after the bot has shown you an entry: that entry, and the names of your
+          accounts and categories, so it can tell what you want to change.
+        </li>
+      </ul>
+      <p>
+        We do not send Google your phone number, your name, your email address, or your balances as
+        part of this, unless they appear in what you send. Simple commands you type, such as{' '}
+        <em>balance</em> or <em>undo</em>, are read by our own code.
+      </p>
+      <div className="callout">
+        <p>
+          Google handles this content under its{' '}
+          <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. Google may keep it,
+          use it to improve its products, and have people review it. Do not send the bot PINs,
+          passwords, card numbers, or a photo showing anything you want to keep private. If you prefer
+          not to use Gemini, record in the app instead: the app does not send your records to it.
+        </p>
+      </div>
 
       <h2 id="where-stored">6. Where your data is stored</h2>
       <p>
@@ -191,18 +242,16 @@ export default function PrivacyPolicyPage() {
         your other devices and the WhatsApp bot.
       </p>
       <p>
-        Cloud data is held in Google Firebase (Firestore and Firebase Authentication), on servers
-        operated by Google. Each account&rsquo;s records are stored under its own user id and
-        protected by security rules so that one account cannot read another&rsquo;s data. Your data
-        may be processed in countries other than your own, including the United States and the
-        European Union.
+        Your login and your online records are held by Supabase, in a database in Ireland, in the
+        European Union. Each account&rsquo;s records are stored under its own user id and protected by
+        database security rules so that one account cannot read another&rsquo;s data. The other
+        providers below may process data in other countries, including the United States.
       </p>
 
       <h2 id="sharing">7. Who else processes your data</h2>
       <p>
-        We do not sell your personal information and we do not share it with advertisers. We use a
-        small number of service providers to run Moniilog, and they may only process your data on our
-        instructions:
+        We do not sell your personal information and we do not share it with advertisers. We use a small number of service providers to run Moniilog. Each one handles data under its own
+        terms with us:
       </p>
       <div className="table-scroll">
         <table>
@@ -214,26 +263,26 @@ export default function PrivacyPolicyPage() {
           </thead>
           <tbody>
             <tr>
-              <td>Google (Firebase, Google Cloud)</td>
-              <td>Sign-in, cloud database and sync, crash reporting, analytics</td>
+              <td>Supabase</td>
+              <td>Login, online database and sync, running the WhatsApp bot, and storing early sign-up records</td>
+            </tr>
+            <tr>
+              <td>Google (Gemini)</td>
+              <td>Understanding the messages, voice notes and receipt photos you send to the bot</td>
+            </tr>
+            <tr>
+              <td>Google (Sign-in, Firebase)</td>
+              <td>&ldquo;Continue with Google&rdquo;, and in the Android app, crash reports, performance, analytics and notifications</td>
             </tr>
             <tr>
               <td>Meta Platforms (WhatsApp Business Platform)</td>
               <td>Delivering messages between you and the Moniilog bot</td>
             </tr>
             <tr>
-              <td>Railway</td>
-              <td>Hosting the WhatsApp bot service</td>
-            </tr>
-            <tr>
               <td>Vercel</td>
               <td>Hosting this website and the web app, plus page analytics</td>
             </tr>
-            <tr>
-              <td>Supabase</td>
-              <td>Storing early sign-up records</td>
-            </tr>
-          </tbody>
+            </tbody>
         </table>
       </div>
       <p>
@@ -243,7 +292,8 @@ export default function PrivacyPolicyPage() {
 
       <h2 id="retention">8. How long we keep it</h2>
       <ul>
-        <li><strong>Your ledger and account:</strong> kept until you delete the data or ask us to close your account.</li>
+        <li><strong>Your ledger and account:</strong> kept until you reset your data or delete your account.</li>
+        <li><strong>Voice notes and receipt photos:</strong> not saved in our database. WhatsApp and Google may keep copies under their own terms.</li>
         <li><strong>Local device data:</strong> stays on your device until you clear it, reset the app data, or uninstall the app.</li>
         <li><strong>Server and diagnostic logs:</strong> kept for a short troubleshooting window and then rotated out.</li>
         <li><strong>Early sign-up records:</strong> removed once they are no longer needed, or when you ask.</li>
@@ -253,8 +303,8 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li><strong>Access and export.</strong> Export your transactions to CSV, or take a full local backup, from the app&rsquo;s data settings.</li>
         <li><strong>Correct.</strong> Edit or delete any entry in the app, or send <em>edit</em> and <em>undo</em> to the WhatsApp bot.</li>
-        <li><strong>Delete.</strong> Reset local app data from settings, or request full deletion of your account and cloud data — see <a href="/data-deletion">Delete your data</a>.</li>
-        <li><strong>Withdraw consent.</strong> Sign out to stop syncing, unlink your phone number to stop using WhatsApp, or stop using Moniilog entirely.</li>
+        <li><strong>Delete.</strong> Use <em>Reset my data</em> or <em>Delete account</em> in the app settings, or ask us to do it — see <a href="/data-deletion">Delete your data</a>.</li>
+        <li><strong>Withdraw consent.</strong> Sign out to stop syncing, disconnect WhatsApp in the app settings, or stop using Moniilog entirely.</li>
         <li><strong>Complain.</strong> If you are unhappy with how we handle your data, write to us first — we would rather fix it directly.</li>
       </ul>
       <p>
