@@ -38,9 +38,9 @@ export default function DataDeletionPage() {
           Send <em>undo</em> to remove the entry you just logged, or delete any entry from the app.
         </li>
         <li>
-          To unlink your number so the bot no longer recognises it, email us with the subject
-          <strong> &ldquo;Unlink my WhatsApp number&rdquo;</strong> from your account&rsquo;s email
-          address, or remove the phone number from your profile in the app.
+          To unlink your number so the bot no longer recognises it, open <em>Settings</em> in the app and
+          disconnect WhatsApp. If you cannot, email us from your account&rsquo;s email address with the
+          subject <strong>&ldquo;Unlink my WhatsApp number&rdquo;</strong>.
         </li>
       </ul>
 
@@ -55,7 +55,7 @@ export default function DataDeletionPage() {
       </p>
       <p>We verify that the request comes from the account holder, then delete:</p>
       <ul>
-        <li>your Firebase Authentication account (email, name, profile photo, phone number);</li>
+        <li>your login (email, name, profile photo, phone number);</li>
         <li>every record stored under your user id — transactions, accounts, categories, transfers, settings, and notification preferences;</li>
         <li>the link between your WhatsApp number and your account;</li>
         <li>your early sign-up record, and your email address on the waitlist, if you had one.</li>
@@ -73,8 +73,13 @@ export default function DataDeletionPage() {
           backups for a short period before they expire.
         </li>
         <li>
-          <strong>Anonymous analytics.</strong> Aggregated, non-identifying usage counts (for example
-          &ldquo;transactions created this week&rdquo;) are not tied to you and are not deleted.
+          <strong>Usage events.</strong> Records of actions in the Android app, such as
+          &ldquo;transaction created&rdquo;, stay in Firebase Analytics until they expire. They carry
+          an account id, but not your name, email, or amounts.
+        </li>
+        <li>
+          <strong>What Google&rsquo;s Gemini AI received.</strong> Google may keep what the WhatsApp
+          bot sent to it, under <a href="/privacy#ai">its own terms</a>.
         </li>
         <li>
           <strong>Technical logs.</strong> Server logs rotate out on their own schedule.
