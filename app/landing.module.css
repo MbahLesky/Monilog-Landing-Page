@@ -404,6 +404,12 @@
   margin-top: 6px;
 }
 
+.page .version {
+  margin-top: -6px;
+  color: var(--text);
+  font-size: 15px;
+}
+
 .facts {
   display: flex;
   flex-wrap: wrap;
@@ -831,6 +837,17 @@
   padding-top: clamp(80px, 9vw, 136px);
   padding-bottom: 24px;
   text-align: center;
+}
+
+.getAction {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.page .getAction p {
+  color: #fff;
+  font-size: 15px;
 }
 
 .page .get h2 {

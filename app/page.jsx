@@ -7,6 +7,7 @@ import StructuredData from '../components/StructuredData';
 import WebScreens from '../components/WebScreens';
 import {
   apkDownloadUrl,
+  appVersion,
   chatApps,
   chatWays,
   faqs,
@@ -62,6 +63,7 @@ export default function Home() {
               <a href={apkDownloadUrl} download className={`${s.button} ${s.primary}`}>Download for Android</a>
               <a href={webAppUrl} className={`${s.button} ${s.secondary}`}>Open web app</a>
             </div>
+            <p className={s.version}>Latest Android version: {appVersion}</p>
             <ul className={s.facts}>
               {['Free', 'Works without internet', 'English and French'].map((fact) => (
                 <li key={fact}><Icon name="check" size={18} />{fact}</li>
@@ -116,7 +118,7 @@ export default function Home() {
               <div className={s.stack}>
                 <div className={s.subheading}>
                   <h3>On your phone, with the mobile app</h3>
-                  <p className={s.lead}>For Android.</p>
+                  <p className={s.lead}>For Android. Latest version: {appVersion}.</p>
                 </div>
                 <Points items={mobilePoints} />
               </div>
@@ -251,7 +253,10 @@ export default function Home() {
         <DotField tone="dark" className={s.dots} />
         <div className={`${s.wrap} ${s.getInner}`}>
           <h2>Know where your money goes</h2>
-          <a href={apkDownloadUrl} download className={`${s.button} ${s.bright}`}>Download for Android, free</a>
+          <div className={s.getAction}>
+            <a href={apkDownloadUrl} download className={`${s.button} ${s.bright}`}>Download for Android, free</a>
+            <p>Latest version: {appVersion}</p>
+          </div>
           <footer>
             <span>© 2026 Moniilog</span>
             <a href="mailto:mbahlesky4@gmail.com">Contact</a>
