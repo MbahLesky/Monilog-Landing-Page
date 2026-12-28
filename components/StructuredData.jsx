@@ -1,4 +1,4 @@
-import { apkDownloadUrl, webAppUrl } from '../lib/landingContent';
+import { apkDownloadUrl, appVersion, webAppUrl } from '../lib/landingContent';
 import { siteUrl } from '../lib/site';
 
 // Tells search engines what Moniilog is. Keep it true: no ratings or reviews
@@ -30,6 +30,7 @@ const data = {
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Android, Web',
       url: `${siteUrl}/`,
+      softwareVersion: appVersion,
       downloadUrl: `${siteUrl}${apkDownloadUrl}`,
       sameAs: webAppUrl,
       image: `${siteUrl}/og.png`,
