@@ -22,19 +22,21 @@ export default function HeroVideo() {
 
   return (
     <div className={s.heroMedia}>
-      <video
-        ref={ref}
-        src="/landing/hero.mp4"
-        poster="/landing/poster.jpg"
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        aria-label="Recording of a WhatsApp chat with Moniilog. The person writes that they spent 2k on taxi and 5k on food, taps Yes, and Moniilog replies that 2 transactions are saved, with the updated balance."
-        className={s.heroVideo}
-      />
+      <div className={s.heroFrame}>
+        <video
+          ref={ref}
+          src="/landing/hero.mp4"
+          poster="/landing/poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          aria-label="Recording of a WhatsApp chat with Moniilog. The person writes that they spent 2k on taxi and 5k on food, taps Yes, and Moniilog replies that 2 transactions are saved, with the updated balance."
+          className={s.heroVideo}
+        />
+      </div>
       <div className={s.heroCaption}>
         <span>A real chat with Moniilog, shortened.</span>
         <button type="button" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>

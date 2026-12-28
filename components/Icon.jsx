@@ -11,6 +11,9 @@ const paths = {
   bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   offline: 'M4 12a11 11 0 0 1 16 0M7.5 15.5a6 6 0 0 1 9 0M12 19v.1M4 4l16 16',
   export: 'M12 4v11M7 10l5 5 5-5M4 20h16',
+  report: 'M6 3h8l4 4v14H6zM9 17v-3M12 17v-6M15 17v-4',
+  message: 'M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5',
+  edit: 'M4 20l1-4L16 5l3 3L8 19z',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',
   trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13'

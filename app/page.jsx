@@ -160,10 +160,14 @@ export default function Home() {
               ))}
             </div>
             <ul className={s.more}>
-              {moreFeatures.map(({ icon, title, text }) => (
+              {moreFeatures.map(({ icon, title, text, soon }) => (
                 <li key={title} className={s.iconRow}>
                   <IconBox name={icon} />
-                  <div><h3>{title}</h3><p>{text}</p></div>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    {soon ? <span className={s.tagSoon}>Coming soon</span> : null}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -213,7 +217,8 @@ export default function Home() {
                 Your records are not sold and are not used for advertising.
               </PrivacyPoint>
               <PrivacyPoint icon="trash" title="You can delete your data">
-                <Link href="/data-deletion">See how to delete it</Link>, on your phone and online.
+                Start again at zero, or delete your account, in the app settings.{' '}
+                <Link href="/data-deletion">See how</Link>.
               </PrivacyPoint>
             </div>
             <figure className={s.founder}>
